@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KangUMS.Core/KangUMS.Core.csproj" />
+    <Project Path="src/KangUMS.Infrastructure/KangUMS.Infrastructure.csproj" />
+    <Project Path="src/KangUMS.Web/KangUMS.Web.csproj" />
+  </Folder>
+</Solution>
