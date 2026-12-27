@@ -8,6 +8,7 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
+        System.Console.WriteLine(" logic for Testing!");
         return View();
     }
 
