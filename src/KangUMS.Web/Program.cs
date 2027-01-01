@@ -1,4 +1,16 @@
+using KangUMS.Infrastructure;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Database: MySQL 8.4 (see database/docker-compose.yaml).
+// Connection string comes from user-secrets: ConnectionStrings:Default
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException(
+        "Connection string 'Default' is missing. Run: dotnet user-secrets set \"ConnectionStrings:Default\" \"...\" --project src/KangUMS.Web");
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseMySQL(connectionString));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
